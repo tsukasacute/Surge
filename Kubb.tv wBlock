@@ -1,0 +1,13 @@
+! Title: Kubb.tv 去廣告規則
+! Description: 阻擋 Kubb.tv 廣告網域、貼片 CDN 並隱藏播放器暫停廣告 (div.pause_ad)
+
+! 1. 阻擋廣告派發與版位請求介面 (對應 Surge 的 DOMAIN,ppt.kubb.tv,REJECT)
+||ppt.kubb.tv^
+
+! 2. 阻擋貼片影音廣告 CDN 網域 (對應 Surge 的 DOMAIN-SUFFIX,global-cdn.me,REJECT)
+||global-cdn.me^
+
+! 3. 隱藏播放器暫停廣告區塊 (對應 div.pause_ad 與相關變體)
+kubb.tv##div.pause_ad
+kubb.tv##.pause_ad
+kubb.tv##[class*="pause_ad"]
