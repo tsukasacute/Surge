@@ -1,0 +1,14 @@
+#!name=酷播 kubb.tv 去廣告
+#!desc=移除片頭影片廣告、暫停廣告與頁面橫幅廣告
+
+[Rule]
+# 廣告投放 API 與點擊追蹤 (/play/o、/c/c)
+DOMAIN,ppt.kubb.tv,REJECT
+# 橫幅與暫停廣告圖片
+DOMAIN,pptstatic.kubb.tv,REJECT-IMG
+
+[Script]
+kubb-play-ad = type=http-response,pattern=^https?:\/\/m\d*\.kubb\.tv\/v\d+\/video\/play\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/ptntp/self-rule/main/surge/KubbAdBlock.js
+
+[MITM]
+hostname = %APPEND% m*.kubb.tv
