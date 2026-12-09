@@ -8,16 +8,12 @@
 ||imasdk.googleapis.com^
 ||static.olelive.com/daa295a51ee4fa6b60c5182cc962c37b.js^
 
-! === 2. Kubb.tv 元素隱藏（暫停廣告與開屏遮罩） ===
+! === 2. Kubb.tv 元素隱藏（僅隱藏暫停廣告，避免誤傷主容器） ===
 kubb.tv##div.pause_ad
 kubb.tv##.pause_ad
 kubb.tv##[class*="pause_ad"]
-kubb.tv##[class*="splash"]
-kubb.tv##[class*="launch"]
-kubb.tv##[class*="open-ad"]
-kubb.tv##[class*="start-ad"]
 
-! === 3. Olevod (歐樂影視) 元素隱藏（開屏倒數與播放頁遮罩） ===
+! === 3. Olevod (歐樂影視) 元素隱藏 ===
 olevod.com###loading-box
 olevod.com###adtime
 olevod.com##div.ads-mask-box
