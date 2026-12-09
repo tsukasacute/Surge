@@ -11,3 +11,7 @@
 kubb.tv##div.pause_ad
 kubb.tv##.pause_ad
 kubb.tv##[class*="pause_ad"]
+kubb.tv##[class*="splash"]
+kubb.tv##[class*="launch"]
+kubb.tv##[class*="open-ad"]
+kubb.tv##[class*="start-ad"]
