@@ -1,13 +1,14 @@
-! Title: Kubb.tv 去廣告規則
-! Description: 阻擋 Kubb.tv 廣告網域、貼片 CDN 並隱藏播放器暫停廣告 (div.pause_ad)
+! Title: 影視網站去廣告整合規則 (Kubb.tv & Olevod)
+! Description: 阻擋廣告派發 API、貼片 CDN、彈窗跳轉，並隱藏暫停與開屏遮罩
 
-! 1. 阻擋廣告派發與版位請求介面 (對應 Surge 的 DOMAIN,ppt.kubb.tv,REJECT)
+! === 1. 阻擋廣告請求與貼片 CDN ===
 ||ppt.kubb.tv^
-
-! 2. 阻擋貼片影音廣告 CDN 網域 (對應 Surge 的 DOMAIN-SUFFIX,global-cdn.me,REJECT)
+||ppt.kubb.tv^$popup
 ||global-cdn.me^
+||imasdk.googleapis.com^
+||static.olelive.com/daa295a51ee4fa6b60c5182cc962c37b.js^
 
-! 3. 隱藏播放器暫停廣告區塊 (對應 div.pause_ad 與相關變體)
+! === 2. Kubb.tv 元素隱藏（暫停廣告與開屏遮罩） ===
 kubb.tv##div.pause_ad
 kubb.tv##.pause_ad
 kubb.tv##[class*="pause_ad"]
@@ -15,3 +16,11 @@ kubb.tv##[class*="splash"]
 kubb.tv##[class*="launch"]
 kubb.tv##[class*="open-ad"]
 kubb.tv##[class*="start-ad"]
+
+! === 3. Olevod (歐樂影視) 元素隱藏（開屏倒數與播放頁遮罩） ===
+olevod.com###loading-box
+olevod.com###adtime
+olevod.com##div.ads-mask-box
+olevod.com###appVodBoxAds
+olevod.com##.pause_ad
+olevod.com##div.pause_ad
